@@ -64,12 +64,19 @@ Extract it and flash it the same way as in the [6686 firmware flash article](/te
 
 ## Activation: Bluetooth registration (free)
 
-1. After boot, a **Bluetooth icon** appears on the screen (bottom right)
-2. Go to **Settings → About** and find **Bluetooth registration**
-3. Email the **machine code** shown on the radio to **jumbo888@me.com** — the registration code is free
-4. Enter the registration code and Bluetooth is unlocked
+After flashing, the home screen shows **Software v2.21.1** — and the sign that the Bluetooth build is running, a small **Bluetooth icon in the bottom-right corner**:
 
-From then on, **tap the Bluetooth icon in the bottom-right corner** to search for and pair a device; your phone's audio goes straight into the speaker.
+![Home screen: Software v2.21.1 with the Bluetooth icon in the bottom-right corner](/assets/images/tef6686bt/bt-startup.jpg)
+
+1. Go to **Settings → About** and find **Bluetooth registration**
+2. Email the **machine code** shown on the radio to **jumbo888@me.com** — the registration code is free
+3. Enter the registration code and Bluetooth is unlocked
+
+Then **tap the Bluetooth icon** to open the **Bluetooth Audio** screen: **SCAN** lists nearby devices, **CONNECT** pairs the selected one, **VOL** sets the speaker level (−/+), **WIPE** clears the saved device list, and the **BT ON** pill in the top-right shows the state:
+
+![The Bluetooth Audio screen: scanning, volume and SCAN / CONNECT / WIPE / HELP / BACK](/assets/images/tef6686bt/bt-function.jpg)
+
+Once paired, your phone's audio goes straight into the built-in speaker.
 
 ## The yellow wire trick: auto-mute the speaker with the screensaver
 
