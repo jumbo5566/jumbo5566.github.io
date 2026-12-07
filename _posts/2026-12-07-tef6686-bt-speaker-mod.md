@@ -1,8 +1,8 @@
 ---
 layout: post
 permalink: /tef6686-bt-speaker-mod.html
-title: "6686 收音机加装蓝牙音响：接线、3D 打印外壳与免费注册码"
-subtitle: "TEF6686-MINI-V3 加一颗 2.4G IPX 天线、两颗 10k 电阻和几根飞线，就能把手机音频送进内置喇叭"
+title: "Adding a Bluetooth speaker to the 6686 radio: wiring, 3D-printed case and free registration"
+subtitle: "One 2.4G IPX antenna, two 10k resistors and a few jumper wires turn the TEF6686-MINI-V3 into a phone-to-speaker Bluetooth receiver"
 author: jumbo5566
 categories: [pro, radio]
 tags: [tef6686, bluetooth, radio, 3d-print, mod]
@@ -16,61 +16,61 @@ banner:
   background: "#000"
 ---
 
-![TEF6686 加蓝牙音响的接线图](/assets/images/tef6686bt/hw-mod.jpg)
+![Wiring diagram for the TEF6686 Bluetooth speaker mod](/assets/images/tef6686bt/hw-mod.jpg)
 
-给 6686（TEF6686-MINI-V3）mini 收音机加一个蓝牙音响功能：手机连上来，音频直接从机器里的喇叭出来。硬件上就是**一颗 2.4G IPX 天线、两颗 10k 电阻、几根飞线**，刷一版带蓝牙的固件，再注册一下就能用。
+This mod adds a Bluetooth speaker function to the 6686 (TEF6686-MINI-V3) mini radio: pair your phone and the audio comes straight out of the built-in speaker. Hardware-wise it is **one 2.4G IPX antenna, two 10k resistors and a few jumper wires**, plus a Bluetooth-enabled firmware and a one-time registration.
 
-## 准备什么
+## What you need
 
-- **2.4G IPX 天线**一根 —— 拧到板上标 **BT** 的 SMA 座（图里右上方、BOOT 旁边的那个；左边 AM/FM 那个继续给收音机用）
-- **10kΩ 电阻两颗** —— 并联接在 USB 一侧（图里左下 `2x10k+ jumper` 的位置）
-- **飞线**：红色（10k 电阻到板中焊点）+ 黄色（静音控制线，接到喇叭 SPK 那一侧的焊点）
-- 一个能打印的外壳（见下文）
+- **One 2.4G IPX antenna** — screws onto the SMA marked **BT** on the board (the one on the right in the diagram, next to BOOT; the left AM/FM SMA stays with the radio)
+- **Two 10kΩ resistors** — wired in parallel on the USB side (the `2x10k+ jumper` spot, lower left of the diagram)
+- **Jumper wires**: red (from the 10k group to the solder point at the bottom middle of the board) and yellow (the speaker mute control, to the solder point on the SPK side)
+- A printable case (below)
 
-## 接线
+## Wiring
 
-按上面那张图的标注走：
+Follow the annotations on the diagram above:
 
-- 图上**红线**：10k 电阻那组 → 板子底部中间的焊点
-- 图上**黄线**：同一个底部焊点 → 大芯片（射频/音频侧）的焊点，这条是喇叭静音控制
-- **BT SMA** 上拧 2.4G IPX 天线
+- **Red line:** the 10k resistor group → the solder point at the bottom middle of the board
+- **Yellow line:** that same bottom point → a solder point on the big chip (RF/audio side) — this is the speaker mute control
+- **BT SMA:** screw on the 2.4G IPX antenna
 
-接完的样子（拆机状态）：
+The board after wiring, opened up:
 
-![接好线的主板：两颗立装的 10k 电阻、BT 天线座与飞线](/assets/images/tef6686bt/inside1.jpg)
+![Wired board: the two upright 10k resistors, the BT antenna socket and the jumper wires](/assets/images/tef6686bt/inside1.jpg)
 
-## 外壳：旧的破坏，新的打印
+## Case: break the old one, print the new one
 
-原外壳装不下天线和喇叭的位置，**需要破坏**：拆的时候别心疼。新外壳是 3D 打印的两片：
+The stock case cannot hold the antenna and the new speaker position, so **it has to be destroyed** — do not worry about it while prying. The replacement case is two 3D-printed parts:
 
-- **6686A.stl = 上盖** —— 屏幕开窗 + 左侧天线/按键孔
-- **6686B.stl = 下盖** —— 右下角开一片圆孔给喇叭出声
+- **6686A.stl = top cover** — screen window plus the antenna/button cutouts on the left
+- **6686B.stl = bottom cover** — a cluster of round holes at the lower right for the speaker
 
-[6686A.stl（上盖）](/assets/downloads/6686A.stl)（119,884 字节）· [6686B.stl（下盖）](/assets/downloads/6686B.stl)（116,684 字节）
+[6686A.stl (top cover)](/assets/downloads/6686A.stl) (119,884 bytes) · [6686B.stl (bottom cover)](/assets/downloads/6686B.stl) (116,684 bytes)
 
-![6686A / 6686B 两片外壳的渲染图](/assets/images/tef6686bt/tef6686A-B-stl.jpg)
+![Render of the two case parts, 6686A (top) and 6686B (bottom)](/assets/images/tef6686bt/tef6686A-B-stl.jpg)
 
-打印好装回去，电池压住主板、喇叭坐在下盖的圆孔里，合上上盖：
+After printing and reassembly: the battery sits on the board, the speaker rests in the round holes of the bottom cover, and the top cover closes everything:
 
-![装好新外壳、半开状态：下盖圆孔里的喇叭](/assets/images/tef6686bt/inside2.jpg)
+![Assembled in the new case, half open: the speaker in the bottom cover's holes](/assets/images/tef6686bt/inside2.jpg)
 
-## 刷固件
+## Flash the firmware
 
-蓝牙版固件（ESP-IDF 编译，2026-12-01，`74ca6e1`）：
+The Bluetooth firmware (ESP-IDF build, 2026-12-01, `74ca6e1`):
 
-[TEF6686_ESP_IDF-flash-20261201-74ca6e1.rar](/assets/downloads/TEF6686_ESP_IDF-flash-20261201-74ca6e1.rar)（7,919,727 字节，MD5 `8d0ebfacdfd994531751165bd174f021`）
+[TEF6686_ESP_IDF-flash-20261201-74ca6e1.rar](/assets/downloads/TEF6686_ESP_IDF-flash-20261201-74ca6e1.rar) (7,919,727 bytes, MD5 `8d0ebfacdfd994531751165bd174f021`)
 
-解压后按 [6686 固件刷机文章](/tef6686-flash-v221.html) 的方法刷：CH341 驱动装好、机器开机、运行包里的刷机 bat。
+Extract it and flash it the same way as in the [6686 firmware flash article](/tef6686-flash-v221.html): CH341 driver installed, radio powered on, run the flash bat from the package.
 
-## 激活：蓝牙注册（免费）
+## Activation: Bluetooth registration (free)
 
-1. 开机后屏幕上会出现**蓝牙图标**（右下角）
-2. 进 **设置 → 关于**，找到**蓝牙注册**
-3. 把机器上显示的**机器码**发到 **jumbo888@me.com**，免费获取注册码
-4. 输入注册码，蓝牙功能解锁
+1. After boot, a **Bluetooth icon** appears on the screen (bottom right)
+2. Go to **Settings → About** and find **Bluetooth registration**
+3. Email the **machine code** shown on the radio to **jumbo888@me.com** — the registration code is free
+4. Enter the registration code and Bluetooth is unlocked
 
-之后**点右下角的蓝牙图标**就能搜索、连接蓝牙设备，手机音频直接进喇叭。
+From then on, **tap the Bluetooth icon in the bottom-right corner** to search for and pair a device; your phone's audio goes straight into the speaker.
 
-## 黄色飞线的小技巧：屏保自动静音喇叭
+## The yellow wire trick: auto-mute the speaker with the screensaver
 
-黄色飞线接的是喇叭静音控制：把屏幕的**屏保设置**改成 **3 秒、1% 背光**（图里老标注写的 10s，以现在的 3 秒设置为准），屏幕一息屏喇叭就自动静音——放音乐放累了不用管，几秒不动它就闭嘴。
+The yellow jumper is wired to the speaker mute control: set the **screensaver** to **3 seconds, 1% backlight** (the diagram's older annotation says 10s — the current setting is 3s), and the speaker mutes as soon as the screen sleeps. Music stops by itself after a few seconds of inactivity, no need to touch the radio.
