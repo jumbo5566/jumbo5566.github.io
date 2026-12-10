@@ -22,6 +22,17 @@ The ATS Mini is a compact receiver built around an ESP32 and a Si4732: AM, SSB a
 
 > **Scope note** — the remote-control, Bluetooth and Wi-Fi features are intentionally **not** covered here. They are described in the [official manual](https://esp32-si4732.github.io/ats-mini/manual.html) together with flashing, firmware backup, hardware mods and notes.
 
+## Factory firmware (v2.5.0)
+
+The machine ships with v2.5.0. Two packages are offered — pick the one you need and flash it yourself:
+
+- **No-Wi-Fi version:** [ats-mini-nowifi-v2.50-dirty-ospi.tar.gz](/assets/downloads/ats-mini-nowifi-v2.50-dirty-ospi.tar.gz) (4,997,187 bytes, MD5 `f0232a3a828e3664e36eb0e67f46f965`)
+- **Wi-Fi version:** [ats-mini-v2.50-dirty-ospi.tar.gz](/assets/downloads/ats-mini-v2.50-dirty-ospi.tar.gz) (4,997,368 bytes, MD5 `fbd407d972a19ce703037ee824ea617a`)
+
+Click a package to download it, then flash it as described in the [official flashing guide](https://esp32-si4732.github.io/ats-mini/flash.html).
+
+The factory image also has one convenience built in: the **EIBI shortwave schedule database is pre-installed**. Set the Date/Time and station names show up on the tuning scale right away — no download, no internet connection needed.
+
 ## Main screen
 
 ![ATS Mini main screen: RSSI meter, info panel, frequency, station name and tuning scale](/assets/images/atsmini/screenshot-main.png)
@@ -105,13 +116,13 @@ Rotate and short press to open; click to edit a row:
 - **Capacitor** — capacitor in the audio path that reduces the pop when switching bands.
 - **Calibration** — RX calibration; the TX variant needs a transmitter and is for factory use.
 - **DSP Patches** — Si4732 patch limitations (the chip is what it is).
-- **Load EiBi** — download a shortwave station schedule (needs an internet connection once).
+- **Load EiBi** — download a shortwave station schedule (needs an internet connection once; the factory v2.5.0 image already ships with it).
 - **Update FW** — check the available firmware version and install it (needs an internet connection).
 - **About** — version and build info.
 
 ## Schedule
 
-The receiver can display broadcasting stations on specific frequencies. The schedule data is downloaded once (over an internet connection) and kept in flash; the supported schedules are listed in the [official manual](https://esp32-si4732.github.io/ats-mini/manual.html#schedule). Stations without a schedule entry are not displayed.
+The receiver can display broadcasting stations on specific frequencies. On the factory v2.5.0 firmware the EIBI database is **already installed**: set the Date/Time and the station names appear — no download and no internet needed. On other builds the schedule is downloaded once (over an internet connection) and kept in flash; the supported schedules are listed in the [official manual](https://esp32-si4732.github.io/ats-mini/manual.html#schedule). Stations without a schedule entry are not displayed.
 
 ## Reset
 
