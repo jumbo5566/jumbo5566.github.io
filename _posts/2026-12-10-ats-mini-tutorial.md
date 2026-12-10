@@ -101,6 +101,7 @@ Rotate and short press to open; click to edit a row:
 - **RDS** — FM stereo blending, extended RDS fields, and CT clock synchronization.
 - **FM Stereo** — auto-blend threshold for stereo.
 - **FM Region** — FM broadcast band in 0.1 MHz steps; 87.5–108 MHz in most regions, 76–108 in Japan.
+- **Headphone antenna** (headphone-antenna version of the menu) — ON switches the receiver to headphone-antenna mode: connect the headphone antenna to hear FM. OFF (the default) keeps the SMA connector antenna.
 - **Capacitor** — capacitor in the audio path that reduces the pop when switching bands.
 - **Calibration** — RX calibration; the TX variant needs a transmitter and is for factory use.
 - **DSP Patches** — Si4732 patch limitations (the chip is what it is).
