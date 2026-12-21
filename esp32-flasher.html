@@ -50,7 +50,7 @@ code{background:#0f3460;padding:1px 5px;border-radius:4px;font-size:12px}
 </head>
 <body>
 <div class="wrap">
-<h1>🔌 ESP32 Web Flasher <span class="tag">esptool-js</span></h1>
+<h1>🔌 DMR MMDVM HOTSPOT Web Flasher <span class="tag">esptool-js</span></h1>
 <div class="sub">Espressif official <a href="https://github.com/espressif/esptool-js" style="color:#e94560">esptool-js</a> inlined · Web Serial · auto chip detection · flasher stub · single offline file (Chrome / Edge)</div>
 
 <div class="card">
@@ -61,7 +61,7 @@ code{background:#0f3460;padding:1px 5px;border-radius:4px;font-size:12px}
 <button class="btn ghost" id="clearfiles">Clear all</button>
 </div>
 <div class="hint">Select one or more .bin files (pick from different folders in turn — they accumulate). Role &amp; flash address are auto-detected from the filename:<br>
-<code>*bootloader*</code> → 0x00000 · <code>*partition*</code> → 0x008000 · <code>boot_app0</code>/<code>otadata</code> → 0x00E000 · other (e.g. <code>*.ino.bin</code>) → 0x10000.</div>
+<code>factory*</code> → 0x00000 (merged factory image) · <code>*bootloader*</code> → 0x00000 · <code>*partition*</code> → 0x008000 · <code>boot_app0</code>/<code>otadata</code> → 0x00E000 · other (e.g. <code>*.ino.bin</code>) → 0x10000.</div>
 <ul id="files" class="filelist"></ul>
 <div class="row" style="margin-top:10px">
 <label>Flash mode</label>
@@ -87,7 +87,7 @@ code{background:#0f3460;padding:1px 5px;border-radius:4px;font-size:12px}
 </div>
 <div class="row">
 <label class="chk"><input type="checkbox" id="compress" checked> Compress transfer (stub -z)</label>
-<label class="chk"><input type="checkbox" id="eraseall"> Erase whole flash first</label>
+<label class="chk"><input type="checkbox" id="eraseall" checked> Erase whole flash first</label>
 </div>
 <div class="hint">Defaults match the MMDVM hotspot flash script: esp32s3 · 921600 · dio · 80m · 16MB · compressed. Flash size must be ≥ the highest written address + size.</div>
 </div>
@@ -95,11 +95,10 @@ code{background:#0f3460;padding:1px 5px;border-radius:4px;font-size:12px}
 <div class="card">
 <h2>③ Connect <span class="tag" id="connstate"><span class="dot"></span>Disconnected</span> Chip: <span id="chipname">—</span></h2>
 <div class="steps">
-<b>Enter download mode manually (this tool does NOT toggle DTR/RTS):</b>
+<b>Enter download mode (this tool does NOT toggle DTR/RTS):</b>
 <ol>
-<li>Hold the <span class="kbd">BOOT</span> (GPIO0) button;</li>
-<li>Press and release <span class="kbd">EN</span> / <span class="kbd">RST</span>;</li>
-<li>Release <span class="kbd">BOOT</span> — the chip enters serial download mode.</li>
+<li>Hold the transparent knob down while powering the hotspot on — it enters serial download mode;</li>
+<li>On the very first power-on, a black screen means it is already in download mode.</li>
 </ol>
 <div class="hint">Then click "Connect Serial", pick the USB port (the UART-bridge port), then "Start Flashing". esptool-js uses the <code>no_reset</code> strategy — DTR/RTS are never touched.</div>
 </div>
@@ -144,6 +143,7 @@ class A extends Error{constructor(A){super(A),this.name=new.target.name,Object.s
 
   function classify(name){
     const n=name.toLowerCase();
+    if(n.startsWith('factory')) return {role:'Factory', address:0x00000};
     if(n.includes('bootloader')) return {role:'Bootloader', address:0x00000};
     if(n.includes('partition'))  return {role:'Partition', address:0x008000};
     if(n.includes('boot_app0')||n.includes('otadata')) return {role:'OTA data', address:0x00E000};
@@ -203,7 +203,7 @@ class A extends Error{constructor(A){super(A),this.name=new.target.name,Object.s
       $('connstate').innerHTML='<span class="dot on"></span>Port selected';
       $('connect').disabled=true; $('disconnect').disabled=false;
       log('Serial port selected (target baud '+baud+').','ok');
-      log('Put the chip in download mode (hold BOOT → tap EN → release BOOT), then click Start Flashing.');
+      log('Enter download mode (hold the transparent knob while powering on — or a black screen on first power-on), then click Start Flashing.');
       updatePreview();
     }catch(e){ log('Port selection failed: '+(e&&e.message?e.message:e),'err'); }
   }
