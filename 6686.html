@@ -284,7 +284,7 @@ class A extends Error{constructor(A){super(A),this.name=new.target.name,Object.s
 
   function addFile(name,data){
     const {role,address}=classify(name);
-    if(role.indexOf('NVS')===0) log('Note: '+name+' is classified as NVS @ 0x009000 — NVS is device-specific (settings + RF calibration). Only flash it onto the same radio it was backed up from.','warn');
+    if(role.indexOf('NVS')===0) log('Note: '+name+' is the NVS partition @ 0x009000 — includes radio settings, display and encoder parameters.');
     const low=name.toLowerCase();
     const ex=loadedFiles.findIndex(x=>x.name.toLowerCase()===low);
     const rec={name,role,address,data};
