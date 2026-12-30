@@ -8,8 +8,42 @@ title: Web Flashers
 <p>Browser-based firmware flashers powered by Espressif's official <a href="https://github.com/espressif/esptool-js">esptool-js</a> over the Web Serial API. No installation — flash firmware directly from Chrome or Edge. Each tool is a standalone page and also works offline.</p>
 
 <h3>Mini TEF6686 radio flasher (DX-888 / DP-666 / Attaky)</h3>
-<p>One-click flasher for TEF6686 radios: pick the radio model, then hit <strong>Online load</strong> — the firmware package (web.zip) is downloaded from this site automatically, no file picking needed — or load local <code>.bin</code>/<code>.zip</code> files. Auto chip detection, MD5 verification, optional nvs (settings) flashing, and a DTR/RTS reset pulse so the radio restarts into the new firmware.</p>
+<p>One-click flasher for TEF6686 radios, shipping <strong>firmware v3.0</strong>. Pick the radio model, then hit <strong>Online load</strong> — the firmware package (web.zip, including the nvs with display &amp; encoder parameters) is downloaded from this site automatically, no file picking needed — or load local <code>.bin</code>/<code>.zip</code> files. Auto chip detection, MD5 verification, and a DTR/RTS reset pulse so the radio restarts into the new firmware.</p>
 <p><a href="/6686.html"><strong>&#9654; Open Mini TEF6686 Radio Web Flasher</strong></a></p>
+
+<h4>New features in firmware v3.0</h4>
+<ul>
+  <li><strong>More modes on AM bands</strong> — USB, LSB, CW and narrow FM on SW, next to AM and the new SAM (synchronous AM).</li>
+  <li><strong>VHF band</strong> — 108 to 327 MHz in AM, narrow FM, SSB and CW, with 8.33 kHz air band channels.</li>
+  <li><strong>CW, RTTY and PSK31 decoders</strong> — the decoded text appears on the screen. CW has its own narrow filter.</li>
+  <li><strong>Wider tuning range</strong> — wide FM from 46 to 327 MHz and SW from 5 kHz to 32.7 MHz without a gap.</li>
+  <li><strong>FM in 1 kHz steps</strong> — for fine tuning on FM.</li>
+  <li><strong>Many more filters</strong> — five narrow FM filters (28 to 48 kHz) and 14 AM filters (1.8 to 17 kHz).</li>
+  <li><strong>No more mute while tuning</strong> — the sound is no longer cut off at every tuning step.</li>
+  <li>Noise reduction for AM and a gain control for SSB.</li>
+  <li>Polar stereo (OIRT) decoder.</li>
+  <li><strong>FMSI stereo improvement on all chip types</strong> — also on the chips that had it switched off. TEA685x chips are recognised.</li>
+  <li><strong>New RDS decoder</strong> — reads much weaker stations and shows the PI code sooner.</li>
+  <li><strong>RDS2 station logos</strong> — logos are received and shown on the screen.</li>
+  <li><strong>RDS statistics screen</strong> — error rates per group, and the raw data of a group in a popup.</li>
+  <li><strong>EON traffic announcement switching</strong> — the radio returns to the original station afterwards.</li>
+  <li><strong>AF screen updates</strong> — shows the AF method and all lists. AF and EON frequencies can be selected and tuned with the encoder.</li>
+  <li>PI squelch for memory channels.</li>
+  <li><strong>Long PS scrolling</strong> — scrolls together with the PS. Raw RadioText with coloured control codes.</li>
+  <li><strong>Spectrum view</strong> — a sweep of the band (BW + MODE), also during a DX scan.</li>
+  <li><strong>MPX spectrum view</strong> — on FM (BW + BAND): the pilot, RDS and the MPX power. The modulation bar shows the real peak deviation. Calibrated with a signal generator.</li>
+  <li><strong>EiBi shortwave schedule</strong> — shows the station that is on the air on the tuned LW, MW or SW frequency. A text stored with a memory channel always goes first.</li>
+  <li><strong>Bandwidth selector</strong> — preview while turning, confirm with a push. Modes and options in the same screen.</li>
+  <li><strong>Direct frequency entry on the touch screen</strong> — with a band choice when a number fits more than one band.</li>
+  <li><strong>Key lock</strong> — long MODE + BAND.</li>
+  <li>Fixed squelch level.</li>
+  <li><strong>Theme editor</strong> — three own themes. New themes: Aurora, Ember and Glacier.</li>
+  <li><strong>Games</strong> — Snake, TEFris, TEFman, Invaders, TEF Brothers and the RDS Quiz, as the last item of the main menu.</li>
+  <li><strong>Screen and device settings pages</strong> — for the functions that needed a button at start-up. About is part of Device settings now, with a ticker of all contributors.</li>
+  <li><strong>Audio feedback for use without the screen</strong> — with morse as an option. It replaces the beep at the band edge.</li>
+  <li><strong>Battery warning</strong> — for an empty battery. Tap the battery symbol to change what it shows.</li>
+  <li><strong>Confirmation questions</strong> — before a memory range or the logbook is cleared.</li>
+</ul>
 
 <h3>DMR MMDVM HOTSPOT flasher (JumboSPOT)</h3>
 <p>Auto chip detection, flasher-stub speed, MD5 verification, and multi-file layouts (factory / bootloader / partition / OTA data / app) with flash addresses recognized from the firmware filenames.</p>
