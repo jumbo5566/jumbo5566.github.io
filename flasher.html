@@ -1,14 +1,18 @@
 ---
 layout: about
-title: DMR MMDVM HOTSPOT Flasher
+title: Web Flashers
 ---
 
-<h2>DMR MMDVM HOTSPOT Web Flasher</h2>
+<h2>Web Flashers</h2>
 
-<p>Browser-based firmware flasher for ESP32 chips (ESP32 / S2 / S3 / C3 / C6 / H2 / P4), powered by Espressif's official <a href="https://github.com/espressif/esptool-js">esptool-js</a> over the Web Serial API. No installation — flash firmware directly from Chrome or Edge.</p>
+<p>Browser-based firmware flashers powered by Espressif's official <a href="https://github.com/espressif/esptool-js">esptool-js</a> over the Web Serial API. No installation — flash firmware directly from Chrome or Edge. Each tool is a standalone page and also works offline.</p>
 
+<h3>Mini TEF6686 radio flasher (DX-888 / DP-666 / Attaky)</h3>
+<p>One-click flasher for TEF6686 radios: pick the radio model, then hit <strong>Online load</strong> — the firmware package (web.zip) is downloaded from this site automatically, no file picking needed — or load local <code>.bin</code>/<code>.zip</code> files. Auto chip detection, MD5 verification, optional nvs (settings) flashing, and a DTR/RTS reset pulse so the radio restarts into the new firmware.</p>
+<p><a href="/6686.html"><strong>&#9654; Open Mini TEF6686 Radio Web Flasher</strong></a></p>
+
+<h3>DMR MMDVM HOTSPOT flasher (JumboSPOT)</h3>
 <p>Auto chip detection, flasher-stub speed, MD5 verification, and multi-file layouts (factory / bootloader / partition / OTA data / app) with flash addresses recognized from the firmware filenames.</p>
-
 <p><a href="/esp32-flasher.html"><strong>&#9654; Open DMR MMDVM HOTSPOT Web Flasher</strong></a></p>
 
-<p><em>Opens the standalone flasher tool. Requires Chrome / Edge (Web Serial). Also available at <a href="https://fpvgame.online/flasher/">fpvgame.online/flasher</a>.</em></p>
+<p><em>Both tools require Chrome / Edge (Web Serial). The hotspot flasher is also available at <a href="https://fpvgame.online/flasher/">fpvgame.online/flasher</a>.</em></p>
